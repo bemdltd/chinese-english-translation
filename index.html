@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Chinese–English Translator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet" />
+<style>:root{ color-scheme: light; --bg:#F6F7F9; --surface:#FFFFFF; --surface-2:#F1F3F5; --ink:#111827; --ink-2:#4B5563; --muted:#6B7280; --line:#E5E7EB; --line-strong:#D1D5DB; --accent:#2563EB; --accent-hover:#1D4ED8; --accent-soft:#EFF4FF; --error-bg:#FEF2F2; --error-ink:#991B1B; --error-line:#FECACA; --shadow:0 1px 2px rgba(17,24,39,.04), 0 8px 24px -16px rgba(17,24,39,.18); --radius:16px; } *{box-sizing:border-box} html{-webkit-text-size-adjust:100%} body{ margin:0;background:var(--bg);color:var(--ink); font-family:"Noto Sans SC",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif; line-height:1.55; } .wrap{max-width:680px;margin:0 auto;padding:20px 16px 48px} .hidden{display:none !important} .app-head{display:flex;align-items:baseline;justify-content:space-between;padding:2px 2px 14px} .app-name{font-size:17px;font-weight:700;letter-spacing:-.01em} .app-sub{font-size:13px;color:var(--muted);font-weight:500} .langbar{ display:flex;align-items:center;gap:8px; background:var(--surface);border:1px solid var(--line);border-radius:999px; padding:5px;box-shadow:var(--shadow);margin-bottom:14px; } .lang-side{ flex:1;text-align:center;font-size:15.5px;font-weight:600;color:var(--ink); padding:9px 6px;border-radius:999px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis; } .lang-side.src{background:var(--accent-soft);color:var(--accent)} .swapbtn{ appearance:none;border:1px solid var(--line);background:var(--surface); width:40px;height:40px;border-radius:50%;cursor:pointer;color:var(--accent); display:grid;place-items:center;flex:0 0 auto; } .swapbtn:hover{background:var(--accent-soft);border-color:var(--accent)} .swapbtn:focus-visible,.iconbtn:focus-visible,.eyebtn:focus-visible,.fontbtn:focus-visible,.alert button:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px} .swapbtn svg{width:19px;height:19px} .card{ background:var(--surface);border:1px solid var(--line);border-radius:var(--radius); box-shadow:var(--shadow);overflow:hidden;margin-bottom:12px; } .card-bar{ display:flex;align-items:center;gap:4px; padding:8px 10px 8px 16px;border-top:1px solid var(--line); } .card-bar.top{border-top:0;border-bottom:1px solid var(--line);padding:8px 10px 8px 16px} .card-bar .spacer{flex:1} .count{font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap} .bar-label{font-size:13px;font-weight:600;color:var(--muted)} .iconbtn{ appearance:none;border:0;background:transparent;color:var(--muted); width:38px;height:38px;border-radius:50%;cursor:pointer;display:grid;place-items:center;flex:0 0 auto; } .iconbtn:hover{background:var(--surface-2);color:var(--ink)} .iconbtn svg{width:19px;height:19px} .iconbtn[disabled]{opacity:.35;pointer-events:none} textarea{ border:0;resize:vertical;width:100%;min-height:148px;display:block; padding:18px;font:inherit;font-size:20px;line-height:1.6;color:var(--ink); background:transparent;outline:none; } textarea::placeholder{color:var(--muted);font-size:18px} .output{ min-height:148px;padding:18px;font-size:22px;line-height:1.6; white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere; } .output.placeholder{color:var(--muted);font-size:18px} .credit{font-size:12.5px;color:var(--muted);margin:0 2px 14px;line-height:1.4} .output .caret{display:inline-block;width:9px;height:1.15em;background:var(--accent);vertical-align:text-bottom;animation:blink 1s steps(1) infinite;margin-left:2px} @keyframes blink{50%{opacity:0}} @media (prefers-reduced-motion: reduce){.output .caret{animation:none}} .input-pinyin{ padding:6px 18px 12px;font-size:20px;line-height:1.35;color:var(--ink); } .input-pinyin .py-unit{margin-bottom:3px} .input-pinyin .py-char{font-size:20px} body.pinyin-off .input-pinyin{display:none !important} .eyebtn{ appearance:none;cursor:pointer;font:inherit; display:inline-flex;align-items:center;gap:7px; background:var(--accent-soft);color:var(--accent);border:1px solid transparent; font-size:13.5px;font-weight:600;border-radius:999px;padding:7px 13px 7px 10px;min-height:38px; } .eyebtn svg{width:18px;height:18px;display:block} .eyebtn .eye-off{display:none} .eyebtn[aria-pressed="false"]{background:var(--surface-2);color:var(--muted)} .eyebtn[aria-pressed="false"] .eye-on{display:none} .eyebtn[aria-pressed="false"] .eye-off{display:block} .eyebtn[disabled]{opacity:.4;pointer-events:none} .fontbtn{ appearance:none;cursor:pointer;font:inherit; display:inline-flex;align-items:center;gap:7px; background:var(--accent-soft);color:var(--accent);border:1px solid transparent; font-size:13.5px;font-weight:600;border-radius:999px;padding:7px 13px 7px 11px;min-height:38px; } .fontbtn .aa-glyph{font-size:15.5px;font-weight:700;line-height:1;letter-spacing:-.02em} .fontbtn[aria-pressed="false"]{background:var(--surface-2);color:var(--muted)} body.klee-on .output, body.klee-on .output *, body.klee-on .learn, body.klee-on .learn *, body.klee-on .input-pinyin, body.klee-on .input-pinyin *, body.klee-on .saved-page, body.klee-on .saved-page *{ font-family:"KleeCJK","Klee One","Noto Sans SC",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif; } body.klee-on .input-pinyin .py-char, body.klee-on .input-pinyin .py-plain{ font-weight:600;color:var(--ink); } body.klee-on .input-pinyin .py-pin{ font-family:"Noto Sans SC",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif; } body.klee-on .learn .inline-py-char, body.klee-on .saved-page .inline-py-char, body.klee-on .saved-page .py-char, body.klee-on .output .py-char{color:var(--ink)} .alert{ margin:0 0 12px;border-radius:12px;padding:12px 16px;font-size:14.5px; display:none;align-items:center;gap:10px; background:var(--error-bg);color:var(--error-ink);border:1px solid var(--error-line); } .alert.show{display:flex} .alert button{ appearance:none;border:1px solid currentColor;background:transparent;color:inherit; font:inherit;font-weight:700;border-radius:8px;padding:5px 13px;cursor:pointer;margin-left:auto;flex:0 0 auto;min-height:36px; } .output.annotated{white-space:normal;line-height:1.35} .py-unit{display:inline-flex;flex-direction:column;align-items:center;vertical-align:top;margin:0 1px 7px} .py-char{font-size:24px;line-height:1.3;font-weight:500} .py-pin{font-size:11.5px;line-height:1.25;color:var(--accent);font-weight:600;letter-spacing:.02em;white-space:nowrap} .py-plain{white-space:pre-wrap} .inline-py{display:inline-flex;flex-direction:column;align-items:center;vertical-align:top;margin:0 1px 2px;line-height:1.15} .inline-py-char{font-weight:500;font-size:1.08em;line-height:1.3} .inline-py-pin{font-size:10px;line-height:1.25;color:var(--accent);font-weight:700;letter-spacing:.02em;white-space:nowrap} .word-annot{display:inline-flex;flex-wrap:wrap;align-items:flex-start;vertical-align:top} .word-annot .inline-py-char{font-size:1.15em} body.pinyin-off .py-pin, body.pinyin-off .char-py, body.pinyin-off .inline-py-pin{display:none !important} body.pinyin-off .inline-py{display:inline;margin:0} body.pinyin-off .inline-py-char{font-size:1em} body.pinyin-off .py-unit{margin-bottom:2px} .learn{margin-top:26px} .learn h2{font-size:17px;font-weight:700;margin:0 2px 12px;letter-spacing:-.01em} .char-grid{display:grid;grid-template-columns:1fr;gap:10px} @media (min-width:560px){.char-grid{grid-template-columns:1fr 1fr}} .char-card{ background:var(--surface);border:1px solid var(--line);border-radius:12px; padding:14px 16px;box-shadow:var(--shadow);min-width:0; } .char-head{ display:flex;align-items:baseline;gap:10px;padding:0 0 6px;width:100%;text-align:left; } .char-big{font-size:34px;font-weight:700;line-height:1.1} .char-py{font-size:16px;font-weight:700;color:var(--accent)} .char-count{margin-left:auto;font-size:12px;color:var(--muted);white-space:nowrap} .char-card .lbl{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);display:block;margin-top:9px} .char-card .val{font-size:14.5px;line-height:1.75;display:block} body.pinyin-off .char-card .val{line-height:1.5} .char-card .wordline{font-size:13.5px;color:var(--ink-2);line-height:1.75;display:block;margin-top:9px} body.pinyin-off .char-card .wordline{line-height:1.5} .char-card .altread{font-size:13px;color:var(--ink-2);line-height:1.75;display:block;margin-top:9px;border-top:1px dashed var(--line);padding-top:8px} body.pinyin-off .char-card .altread{line-height:1.55} .tabs{ display:flex;gap:5px;background:var(--surface);border:1px solid var(--line); border-radius:999px;padding:5px;box-shadow:var(--shadow);margin-bottom:14px; } .tab{ appearance:none;border:0;background:transparent;color:var(--ink-2);cursor:pointer; font:inherit;font-size:15px;font-weight:600;padding:9px 6px;border-radius:999px; flex:1;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:42px; } .tab.active{background:var(--accent-soft);color:var(--accent)} .tab-count{ background:var(--accent);color:#fff;font-size:11.5px;font-weight:700; border-radius:999px;padding:1px 7px;line-height:1.5;font-variant-numeric:tabular-nums; } .tab:not(.active) .tab-count{background:var(--surface-2);color:var(--ink-2)} .tab:focus-visible,.btn-primary:focus-visible,.btn-ghost:focus-visible, .saved-toggle:focus-visible,.char-save:focus-visible,.search-input:focus-visible{ outline:2px solid var(--accent);outline-offset:2px; } .btn-primary{ appearance:none;border:0;background:var(--accent);color:#fff;cursor:pointer; font:inherit;font-weight:600;font-size:14.5px;border-radius:999px; padding:9px 22px;min-height:38px; } .btn-primary:hover{background:var(--accent-hover)} .btn-primary[disabled]{opacity:.4;pointer-events:none} .btn-ghost{ appearance:none;background:var(--surface);border:1px solid var(--line);color:var(--ink-2); font:inherit;font-size:13.5px;font-weight:600;border-radius:999px; padding:8px 14px;cursor:pointer;min-height:38px;white-space:nowrap; } .btn-ghost:hover{border-color:var(--line-strong);color:var(--ink)} .btn-ghost.armed{background:var(--error-bg);border-color:var(--error-line);color:var(--error-ink)} .btn-ghost[disabled]{opacity:.4;pointer-events:none} .saved-toolbar{display:flex;align-items:center;gap:8px;margin:2px 2px 12px} .saved-count{font-size:15px;font-weight:700;letter-spacing:-.01em} .add-card textarea{min-height:84px;font-size:18px;padding:14px 16px} .add-card textarea::placeholder{font-size:16px} .add-preview{border-top:1px solid var(--line);padding:12px 18px 14px} .add-preview-zh{line-height:1.35} .add-preview-en{font-size:16.5px;line-height:1.55;margin-top:8px;white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere} .add-status{font-size:13px;color:var(--muted)} .saved-tools{display:flex;gap:8px;align-items:center;margin:14px 0 12px} .search-input{ flex:1;min-width:0;font:inherit;font-size:15px;color:var(--ink); padding:10px 16px;border:1px solid var(--line);border-radius:999px; background:var(--surface);outline:none;box-shadow:var(--shadow); -webkit-appearance:none;appearance:none; } .search-input:focus{border-color:var(--accent)} .saved-card{ background:var(--surface);border:1px solid var(--line);border-radius:12px; box-shadow:var(--shadow);padding:16px 16px 8px;margin-bottom:10px;min-width:0; } .saved-zh{line-height:1.35} .saved-en{font-size:16.5px;line-height:1.55;margin-top:8px;white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere} .saved-meta{font-size:12.5px;color:var(--muted);margin-top:8px} .saved-actions{display:flex;align-items:center;gap:4px;margin-top:8px;border-top:1px solid var(--line);padding-top:4px} .saved-toggle{ appearance:none;border:0;background:transparent;color:var(--accent);cursor:pointer; font:inherit;font-size:13.5px;font-weight:600;display:inline-flex;align-items:center;gap:5px; padding:8px 8px 8px 2px;border-radius:8px;min-height:38px; } .saved-toggle .chev{width:15px;height:15px;transition:transform .18s} .saved-toggle[aria-expanded="true"] .chev{transform:rotate(180deg)} @media (prefers-reduced-motion: reduce){.saved-toggle .chev{transition:none}} .saved-del{margin-left:auto} .saved-breakdown{padding:10px 0 8px} .char-save{width:32px;height:32px;color:var(--muted)} .char-save svg{width:16px;height:16px} .empty-state{ text-align:center;color:var(--muted);font-size:15px;line-height:1.6; padding:34px 22px;border:1px dashed var(--line-strong);border-radius:12px;margin:6px 0 0; } .toast{ position:fixed;left:50%;bottom:26px;transform:translate(-50%,16px); background:var(--ink);color:#fff;font-size:14px;font-weight:600; padding:10px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .18s,transform .18s; z-index:20;box-shadow:0 8px 24px rgba(0,0,0,.2);max-width:calc(100vw - 32px);text-align:center; } .toast.show{opacity:1;transform:translate(-50%,0)} @media (max-width:560px){ .wrap{padding:14px 12px 40px} textarea,.output{min-height:132px} .output{font-size:21px} }</style>
+<link rel="stylesheet" href="fonts.css">
+</head>
+<body>
+<div class="wrap">
+
+  <header class="app-head">
+    <span class="app-name">Translator</span>
+    <span class="app-sub">English · 中文</span>
+  </header>
+
+  <nav class="tabs" aria-label="Pages">
+    <button type="button" class="tab active" id="tabTranslator" aria-selected="true">Translator</button>
+    <button type="button" class="tab" id="tabSaved" aria-selected="false">Saved <span class="tab-count hidden" id="savedCountBadge">0</span></button>
+  </nav>
+
+  <div id="pageTranslator">
+  <div class="langbar" role="group" aria-label="Translation direction">
+    <span class="lang-side src" id="srcLangLabel">English</span>
+    <button type="button" class="swapbtn" id="swapBtn" aria-label="Swap languages" title="Swap languages">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></svg>
+    </button>
+    <span class="lang-side" id="tgtLangLabel">中文</span>
+  </div>
+
+  <div class="card">
+    <textarea id="input" placeholder="Type or paste text…" aria-label="Text to translate" maxlength="5000" spellcheck="false"></textarea>
+    <div class="input-pinyin hidden" id="inputPinyin" aria-label="Pinyin for the text you typed"></div>
+    <div class="card-bar">
+      <span class="count" id="srcCount">0 / 5,000</span>
+      <span class="spacer"></span>
+      <button type="button" class="iconbtn" id="clearBtn" aria-label="Clear the text" disabled>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-bar top">
+      <button type="button" class="eyebtn" id="pinyinEye" aria-pressed="true" aria-label="Hide pinyin" title="Show or hide pinyin" disabled>
+        <svg class="eye-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+        <svg class="eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c6.5 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3.5 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" x2="22" y1="2" y2="22"/></svg>
+        Pinyin
+      </button>
+      <button type="button" class="fontbtn" id="fontBtn" aria-pressed="false" aria-label="Klee One font" title="Klee One font">
+        <span class="aa-glyph" aria-hidden="true">Aa</span>
+        Klee One
+      </button>
+      <span class="spacer"></span>
+      <button type="button" class="iconbtn" id="copyBtn" aria-label="Copy the translation" disabled>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+      </button>
+      <button type="button" class="iconbtn" id="saveBtn" aria-label="Save this translation" title="Save this translation" disabled>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+      </button>
+    </div>
+    <div class="output placeholder" id="output" aria-live="polite">Translation will appear here</div>
+  </div>
+
+  <p class="credit">Translation by Google Translate, with MyMemory as fallback</p>
+
+  <div class="alert" id="errorBox" role="alert">
+    <span id="errorText"></span>
+    <button type="button" id="retryBtn">Retry</button>
+  </div>
+
+  <section class="learn hidden" id="learnSection">
+    <h2>Characters · <span class="zh">汉字</span></h2>
+    <div class="char-grid" id="charGrid"></div>
+  </section>
+
+  </div><!-- /pageTranslator -->
+
+  <div id="pageSaved" class="saved-page hidden">
+    <div class="saved-toolbar">
+      <span class="saved-count" id="savedCountLabel">Nothing saved yet</span>
+      <span class="spacer" style="flex:1"></span>
+      <button type="button" class="eyebtn" id="pinyinEye2" aria-pressed="true" aria-label="Hide pinyin" title="Show or hide pinyin">
+        <svg class="eye-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+        <svg class="eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c6.5 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3.5 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" x2="22" y1="2" y2="22"/></svg>
+        Pinyin
+      </button>
+      <button type="button" class="fontbtn" id="fontBtn2" aria-pressed="false" aria-label="Klee One font" title="Klee One font">
+        <span class="aa-glyph" aria-hidden="true">Aa</span>
+        Klee One
+      </button>
+    </div>
+
+    <div class="card add-card">
+      <textarea id="addInput" placeholder="Type a word, phrase or sentence — Chinese or English…" aria-label="Word, phrase or sentence to save" maxlength="500" spellcheck="false"></textarea>
+      <div class="add-preview hidden" id="addPreview">
+        <div class="add-preview-zh" id="addPreviewZh"></div>
+        <div class="add-preview-en" id="addPreviewEn"></div>
+      </div>
+      <div class="card-bar">
+        <span class="add-status" id="addStatus"></span>
+        <span class="spacer"></span>
+        <button type="button" class="btn-primary" id="addSaveBtn" disabled>Save</button>
+      </div>
+    </div>
+
+    <div class="saved-tools">
+      <input type="search" class="search-input" id="savedSearch" placeholder="Search saved items…" aria-label="Search saved items" />
+      <button type="button" class="btn-ghost" id="clearAllBtn" disabled>Clear all</button>
+    </div>
+
+    <div id="savedList"></div>
+    <p class="empty-state hidden" id="savedEmpty">No saved words yet — translate something and tap Save.</p>
+    <p class="empty-state hidden" id="savedNoResults">No saved items match your search.</p>
+  </div><!-- /pageSaved -->
+
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
